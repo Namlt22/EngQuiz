@@ -10,11 +10,15 @@ import { B1_UNIT1 } from "./b1-unit1";
 import { B1_UNIT2 } from "./b1-unit2";
 import { B1_UNIT3 } from "./b1-unit3";
 import { B1_UNIT4 } from "./b1-unit4";
+import { B2_UNIT1 } from "./b2-unit1";
+import { B2_UNIT2 } from "./b2-unit2";
+import { B2_UNIT3 } from "./b2-unit3";
+import { B2_UNIT4 } from "./b2-unit4";
 import type { CourseDay, CourseUnit } from "./types";
 
 export * from "./types";
 
-export type CourseLevel = "A1" | "A2" | "B1";
+export type CourseLevel = "A1" | "A2" | "B1" | "B2";
 
 export interface EnCourse {
   level: CourseLevel;
@@ -40,6 +44,7 @@ export const EN_COURSES: EnCourse[] = [
   course("A1", { vi: "Khởi đầu", en: "Beginner" }, "🌱", [A1_UNIT1, A1_UNIT2, A1_UNIT3, A1_UNIT4]),
   course("A2", { vi: "Sơ cấp", en: "Elementary" }, "🌿", [A2_UNIT1, A2_UNIT2, A2_UNIT3, A2_UNIT4]),
   course("B1", { vi: "Trung cấp", en: "Intermediate" }, "🌳", [B1_UNIT1, B1_UNIT2, B1_UNIT3, B1_UNIT4]),
+  course("B2", { vi: "Trung cao cấp", en: "Upper-intermediate" }, "🏔️", [B2_UNIT1, B2_UNIT2, B2_UNIT3, B2_UNIT4]),
 ];
 
 export const COURSE_LEVELS = EN_COURSES.map((c) => c.level);

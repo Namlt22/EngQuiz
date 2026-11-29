@@ -11,9 +11,9 @@ const finish = (s: EnExtraState, level: string, days = 20) => {
   for (let d = 1; d <= days; d++) s.course[`${level}-${d}`] = Object.fromEntries(EN_COURSE_PARTS.map((k) => [k, 100]));
 };
 
-describe("các khoá 20 ngày A1 · A2 · B1", () => {
-  it("ba khoá theo thứ tự, mỗi khoá 4 chủ đề × 5 ngày, ôn tập ngày 5/10/15/20", () => {
-    expect(EN_COURSES.map((c) => c.level)).toEqual(["A1", "A2", "B1"]);
+describe("các khoá 20 ngày A1 · A2 · B1 · B2", () => {
+  it("bốn khoá theo thứ tự, mỗi khoá 4 chủ đề × 5 ngày, ôn tập ngày 5/10/15/20", () => {
+    expect(EN_COURSES.map((c) => c.level)).toEqual(["A1", "A2", "B1", "B2"]);
     for (const c of EN_COURSES) {
       expect(c.units, c.level).toHaveLength(4);
       expect(c.days.map((d) => d.day)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
@@ -25,7 +25,7 @@ describe("các khoá 20 ngày A1 · A2 · B1", () => {
     }
   });
 
-  it.each(["A2", "B1"] as const)("khoá %s dạy hoặc ôn mọi chủ điểm ngữ pháp của cấp; mỗi chủ điểm được dạy tối đa một lần", (level) => {
+  it.each(["A2", "B1", "B2"] as const)("khoá %s dạy hoặc ôn mọi chủ điểm ngữ pháp của cấp; mỗi chủ điểm được dạy tối đa một lần", (level) => {
     const c = getEnCourse(level)!;
     const taught = c.days.filter((d) => !d.review).map((d) => d.grammar[0]);
     expect(new Set(taught).size).toBe(taught.length);
@@ -64,7 +64,7 @@ describe("các khoá 20 ngày A1 · A2 · B1", () => {
     expect(d.listening.questions.length).toBeGreaterThanOrEqual(4);
     expect(d.reading.questions.length).toBeGreaterThanOrEqual(4);
     // Bài đọc dài dần theo cấp.
-    expect(d.reading.text.split(/\s+/).length).toBeGreaterThanOrEqual(d.level === "B1" ? 90 : 70);
+    expect(d.reading.text.split(/\s+/).length).toBeGreaterThanOrEqual({ A2: 70, B1: 90, B2: 110 }[d.level as string] ?? 40);
     expect(d.writing).toHaveLength(6);
     expect(d.speaking).toHaveLength(5);
     for (const w of [...d.writing, ...d.speaking]) expect(w.example).toMatch(/^[A-Z].*[.!?]$/);
@@ -73,6 +73,7 @@ describe("các khoá 20 ngày A1 · A2 · B1", () => {
   it("tìm khoá và ngày theo cấp; đường dẫn /course/<cấp>/<ngày>", () => {
     expect(getEnCourse("a2")?.level).toBe("A2");
     expect(getEnCourse("B1")?.level).toBe("B1");
+    expect(getEnCourse("b2")?.level).toBe("B2");
     expect(getEnCourse("c1")).toBeUndefined();
     expect(getEnCourseDay("B1", 7)?.id).toBe("B1-7");
     expect(courseHref("A2")).toBe("/course/a2");
@@ -93,6 +94,9 @@ describe("mở khoá các khoá", () => {
     expect(isCourseOpen(s, "B1")).toBe(false);
     finish(s, "A2");
     expect(isCourseOpen(s, "B1")).toBe(true);
+    expect(isCourseOpen(s, "B2")).toBe(false);
+    finish(s, "B1");
+    expect(isCourseOpen(s, "B2")).toBe(true);
   });
 
   it("bài kiểm tra trình độ mở thẳng khoá tương ứng (và các khoá thấp hơn)", () => {

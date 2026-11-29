@@ -19,7 +19,7 @@ export interface NavGroup {
 
 export type NavEntry = ({ kind: "link" } & NavLink) | ({ kind: "group" } & NavGroup);
 
-/** Khoá tiếng Anh (2026-11-29): chỉ còn các tính năng mới — các khoá 20 ngày A1/A2/B1, Trò chơi, Kiểm tra trình độ — cùng Ôn thẻ, Sổ tay, Trò chuyện AI. */
+/** Khoá tiếng Anh (2026-11-29): chỉ còn các tính năng mới — các khoá 20 ngày A1/A2/B1/B2, Trò chơi, Kiểm tra trình độ — cùng Ôn thẻ, Sổ tay, Trò chuyện AI. */
 export const NAV_EN: NavEntry[] = [
   { kind: "link", href: "/", label: "Hôm nay", icon: House },
   { kind: "link", href: "/course", label: "Khoá học", icon: GraduationCap },

@@ -24,7 +24,7 @@ export function CoursesOverview() {
         </Link>
       </header>
 
-      <ol className="grid gap-4 md:grid-cols-3">
+      <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {EN_COURSES.map((c) => {
           const open = isCourseOpen(extra, c.level);
           const finished = isCourseDone(extra, c.level);
