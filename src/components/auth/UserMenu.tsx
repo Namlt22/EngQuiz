@@ -133,9 +133,9 @@ export function UserMenu() {
 
   if (!session?.user) {
     return (
-      <Link href="/signin" className="btn-ghost h-10 px-3" title="Đăng nhập để lưu tiến độ vào tài khoản">
+      <Link href="/signin" className="btn-ghost h-10 whitespace-nowrap rounded-full px-4" title="Đăng nhập để lưu tiến độ vào tài khoản">
         <LogIn className="size-4" />
-        <span className="hidden sm:inline">Đăng nhập</span>
+        <span className="hidden sm:inline md:hidden xl:inline">Đăng nhập</span>
       </Link>
     );
   }

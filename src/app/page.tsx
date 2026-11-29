@@ -1,10 +1,10 @@
 import { CourseGate } from "@/components/learn/CourseGate";
-import { TodayHub } from "@/components/learn/TodayHub";
+import { EnHome } from "@/components/en-home/EnHome";
 
 export default function HomePage() {
   return (
     <CourseGate>
-      <TodayHub course="en" />
+      <EnHome />
     </CourseGate>
   );
 }

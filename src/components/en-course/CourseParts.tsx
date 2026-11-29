@@ -1,6 +1,7 @@
 "use client";
 
 /** 7 phần của một ngày trong khoá A1. Mỗi phần báo điểm (0–100) khi làm xong. Màn hình sạch: không chú thích. */
+import { theoryHref } from "@/lib/en-theory";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { BookOpen, CheckCircle2, Circle, ListChecks, Pause, Play, Volume2 } from "lucide-react";
@@ -11,6 +12,7 @@ import type { DayGrammar } from "@/lib/en-course";
 import { EN_COURSE_PARTS, type EnCoursePart } from "@/lib/en-extra-store";
 import { useSpeech } from "@/lib/speech";
 import { useSpeechRecognition } from "@/lib/speech-recognition";
+import { seedReviewCards } from "@/lib/en-review-seed";
 import { TheoryBlocks } from "@/components/theory/TheoryBlocks";
 import { RecordButton } from "@/components/speaking/RecordButton";
 import { VocabGamePlayer } from "@/components/en-games/VocabGamePlayer";
@@ -45,6 +47,7 @@ export function WordsPart({ words, onDone }: { words: GameWord[]; onDone: PartDo
         onExit={() => setChecking(false)}
         onFinish={(r) => {
           setChecking(false);
+          seedReviewCards(r);
           onDone(Math.round((r.filter((x) => x.correct).length / r.length) * 100));
         }}
       />
@@ -92,7 +95,7 @@ export function GrammarPart({ grammar, review, onDone }: { grammar: DayGrammar; 
         <ul className="grid gap-2 sm:grid-cols-2">
           {grammar.topics.map((tp) => (
             <li key={tp.slug}>
-              <Link href={`/grammar/${tp.slug}`} className="card flex items-center gap-2 px-4 py-3 text-sm font-semibold transition hover:shadow-md">
+              <Link href={theoryHref(tp.slug)} className="card flex items-center gap-2 px-4 py-3 text-sm font-semibold transition hover:shadow-md">
                 <BookOpen className="size-4 text-primary" /> {tp.title}
               </Link>
             </li>
@@ -102,7 +105,7 @@ export function GrammarPart({ grammar, review, onDone }: { grammar: DayGrammar; 
         <div className="space-y-4">
           <h2 className="text-xl font-extrabold">{grammar.topics[0].title}</h2>
           <TheoryBlocks blocks={grammar.blocks} />
-          <Link href={`/grammar/${grammar.topics[0].slug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <Link href={theoryHref(grammar.topics[0].slug)} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
             <BookOpen className="size-4" /> Lý thuyết đầy đủ
           </Link>
         </div>

@@ -4,7 +4,7 @@ Dự án có ba khu vực, phải tách biệt khi sửa:
 
 | Khu vực | Gồm | Quy tắc |
 |---|---|---|
-| **Tiếng Anh** (`en`) | Trang gốc của khoá tiếng Anh (`/grammar`, `/quiz`, `/levels`, `/dictation`, `/ipa`, `/reading`, `/dialogues`, `/vocab`, `/games`, `/level-test`, `/a1-course`…), code chỉ khoá tiếng Anh dùng (`components/quiz`, `components/theory`, `core/grading`, `lib/quiz-sets`, mọi file `*/en-*`…), dữ liệu tiếng Anh trong `src/content` (`topics`, `vocab-en`, `dictations*`, `en-course`…) | Thay đổi cho tiếng Anh chỉ được nằm ở đây. |
+| **Tiếng Anh** (`en`) | Trang gốc của khoá tiếng Anh (`/`, `/a1-course`, `/games`, `/level-test`, `/review`, `/notebook`, `/chat`), code chỉ khoá tiếng Anh dùng (`components/quiz`, `components/theory`, `core/grading`, `lib/quiz-sets`, mọi file `*/en-*`…), dữ liệu tiếng Anh trong `src/content` (`topics`, `vocab-en`, `dictations*`, `en-course`…) | Thay đổi cho tiếng Anh chỉ được nằm ở đây. |
 | **Tiếng Trung** (`zh`) | `src/app/zh`, `src/components/zh`, `src/content/zh`, `src/core/{zh-*,pinyin*,hanzi*}`, `src/lib/zh-*` | Không sửa khi làm việc cho tiếng Anh. |
 | **Dùng chung** (`shared`) | Nền tảng cả web: đăng nhập, tài khoản, admin, gói AI / thanh toán, pháp lý, `api/**`, `server/**`, Prisma, layout / header / footer / menu (`components/layout`), cấu hình. Và **lõi học tập** mà cả hai khoá cùng dùng: `lib/progress`, `lib/speech`, `lib/speech-recognition`, `core/srs`, `components/{vocab/CardSession, roadmap, sentences, speaking, notebook, lesson, learn/TodayHub, chat, ui}`… | Không sửa khi làm việc cho một khoá. Chỉ được **dùng** (import). Cần sửa thì hỏi trước vì ảnh hưởng cả hai khoá. |
 
@@ -49,3 +49,18 @@ mục SHARED (và báo lỗi); đó là các thay đổi đã duyệt. Mọi tha
 
 Lối vào tính năng mới cũng có trên các trang tiếng Anh (`/vocab`, `/grammar`, `/quiz`). XP của các tính năng mới cộng
 qua `progressActions.addXp` (chỉ gọi, không sửa `lib/progress`).
+
+## Thu gọn khoá tiếng Anh và thiết kế lại giao diện (2026-11-29)
+
+Người dùng quyết định:
+
+- **Khoá tiếng Anh chỉ giữ** trang chủ mới (`components/en-home/EnHome`), Khoá A1 20 ngày, Trò chơi, Kiểm tra trình độ,
+  cùng Ôn thẻ (`/review`), Sổ tay (`/notebook`), Trò chuyện AI (`/chat`). Các trang cũ `/grammar`, `/quiz`, `/levels`,
+  `/vocab`, `/ipa`, `/reading`, `/dialogues`, `/dictation`, `/roadmap`, `/sentences`, `/speaking` đã bỏ; đường dẫn cũ chuyển
+  hướng vĩnh viễn (308) qua `src/app/<trang>/[[...rest]]/page.tsx` (`/grammar/<chủ điểm>` → bài lý thuyết
+  `/games/grammar/<chủ điểm>/theory`). Code chỉ các trang cũ dùng đã xoá; dữ liệu và lõi dùng chung giữ nguyên.
+- Từ học ở phần Từ vựng của khoá A1 được đưa vào Ôn thẻ (`lib/en-review-seed.ts`, chỉ gọi `progressActions.reviewWord`).
+- **Được sửa giao diện dùng chung** (không sửa code tiếng Trung): bảng màu, thẻ, nút trong `app/globals.css`;
+  `app/layout.tsx` (mô tả trang, màu thanh trình duyệt); `components/layout/{Header, BottomNav, SiteFooter, CourseSwitcher,
+  nav-items}`; nút Đăng nhập trong `components/auth/UserMenu`. `NAV_EN` mới: Hôm nay · Khoá A1 · Trò chơi · Ôn thẻ · Thêm ▾.
+  `NAV_ZH` giữ nguyên mục. Trang `/zh` đổi diện mạo theo bảng màu mới.

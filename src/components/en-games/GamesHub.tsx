@@ -29,9 +29,9 @@ export function GamesHub({ grammar }: { grammar: GrammarGameCard[] }) {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-extrabold md:text-3xl">Trò chơi</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">Trò chơi 🎮</h1>
 
-      <div role="tablist" aria-label="Loại trò chơi" className="flex gap-2">
+      <div role="tablist" aria-label="Loại trò chơi" className="inline-flex gap-1 rounded-full bg-surface-2 p-1">
         {(["vocab", "grammar"] as const).map((k) => (
           <button
             key={k}
@@ -39,7 +39,7 @@ export function GamesHub({ grammar }: { grammar: GrammarGameCard[] }) {
             role="tab"
             aria-selected={tab === k}
             onClick={() => router.replace(`/games?tab=${k}`, { scroll: false })}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${tab === k ? "bg-primary text-primary-fg" : "bg-surface-2 text-muted hover:text-fg"}`}
+            className={`rounded-full px-5 py-2 text-sm font-bold transition ${tab === k ? "bg-surface text-primary shadow-sm ring-1 ring-line" : "text-muted hover:text-fg"}`}
           >
             {k === "vocab" ? "Từ vựng" : "Ngữ pháp"}
           </button>
@@ -52,14 +52,14 @@ export function GamesHub({ grammar }: { grammar: GrammarGameCard[] }) {
             const best = bestOf(`vocab:${t.id}:`);
             return (
               <li key={t.id}>
-                <Link href={`/games/vocab/${t.id}`} className="card flex h-full flex-col p-4 transition hover:shadow-md">
-                  <span className="text-3xl" aria-hidden>
+                <Link href={`/games/vocab/${t.id}`} className="card-link flex h-full flex-col p-4">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-surface-2 text-3xl" aria-hidden>
                     {t.emoji}
                   </span>
-                  <span className="mt-2 font-bold leading-tight">{t.title}</span>
+                  <span className="mt-3 font-bold leading-tight">{t.title}</span>
                   <span className="mt-auto flex items-center justify-between pt-3">
                     <LevelBadge level={t.level} />
-                    {best !== undefined && <span className="chip bg-success/10 text-success">{best}</span>}
+                    {best !== undefined && <span className="chip bg-success-soft text-success">{best}</span>}
                   </span>
                 </Link>
               </li>
@@ -78,14 +78,14 @@ export function GamesHub({ grammar }: { grammar: GrammarGameCard[] }) {
                     const best = bestOf(`grammar:${g.slug}:`);
                     return (
                       <li key={g.slug}>
-                        <Link href={`/games/grammar/${g.slug}`} className="card flex items-center gap-3 p-4 transition hover:shadow-md">
+                        <Link href={`/games/grammar/${g.slug}`} className="card-link flex items-center gap-3 p-4">
                           <span className="flex-1">
                             <span className="block font-bold leading-tight">{g.title}</span>
                             <span lang="en" className="block text-xs text-muted">
                               {g.titleEn}
                             </span>
                           </span>
-                          {best !== undefined && <span className="chip bg-success/10 text-success">{best}</span>}
+                          {best !== undefined && <span className="chip bg-success-soft text-success">{best}</span>}
                         </Link>
                       </li>
                     );

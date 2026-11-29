@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Thanh tab dưới cùng trên điện thoại: Trang chủ · Lộ trình · Học · Luyện tập · Gói AI.
+ * Thanh tab nổi dưới cùng trên điện thoại (mục theo nav-items.ts của khoá đang học).
  * "Học" / "Luyện tập" mở bảng chọn trang con ngay phía trên thanh tab. Ẩn khi đang làm bài (quiz / nghe chép).
  */
 import { useEffect, useState } from "react";
@@ -24,7 +24,7 @@ function GroupSheet({ group, pathname, onClose }: { group: NavGroup; pathname: s
       <div
         role="menu"
         aria-label={group.label}
-        className="card fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-40 space-y-1 p-2 animate-pop-in md:hidden"
+        className="card fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 space-y-1 p-2 animate-pop-in md:hidden"
       >
         <div className="flex items-center justify-between px-2 pb-1 pt-0.5">
           <span className="text-xs font-bold uppercase tracking-wide text-muted">{group.label}</span>
@@ -35,8 +35,8 @@ function GroupSheet({ group, pathname, onClose }: { group: NavGroup; pathname: s
         {group.items.map(({ href, label, icon: Icon }) => {
           const on = isActive(href, pathname);
           return (
-            <Link key={href} href={href} role="menuitem" className={`flex items-center gap-3 rounded-xl p-2.5 ${on ? "bg-primary-soft" : "active:bg-surface-2"}`}>
-              <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${on ? "bg-primary text-primary-fg" : "bg-surface-2 text-primary"}`}>
+            <Link key={href} href={href} role="menuitem" className={`flex items-center gap-3 rounded-2xl p-2.5 ${on ? "bg-primary-soft" : "active:bg-surface-2"}`}>
+              <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${on ? "bg-primary text-primary-fg" : "bg-primary-soft text-primary"}`}>
                 <Icon className="size-5" />
               </span>
               <span className={`min-w-0 font-semibold ${on ? "text-primary" : ""}`}>{label}</span>
@@ -57,17 +57,17 @@ export function BottomNav() {
   if (isSessionRoute(pathname)) return null;
 
   const tab = (active: boolean) =>
-    `flex w-full flex-col items-center gap-1 whitespace-nowrap py-2.5 text-[11px] font-semibold ${active ? "text-primary" : "text-muted"}`;
+    `flex w-full flex-col items-center gap-0.5 whitespace-nowrap rounded-2xl py-2 text-[11px] font-bold transition ${active ? "bg-primary-soft text-primary" : "text-muted active:bg-surface-2"}`;
   const sheet = nav.find((e): e is { kind: "group" } & NavGroup => e.kind === "group" && e.label === openGroup);
 
   return (
     <>
       {sheet && <GroupSheet group={sheet} pathname={pathname} onClose={() => setOpenGroup(null)} />}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 rounded-3xl border border-line/80 bg-surface/90 p-1.5 shadow-xl shadow-black/10 backdrop-blur-xl md:hidden"
         aria-label="Điều hướng"
       >
-        <ul className="grid" style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}>
+        <ul className="grid gap-1" style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}>
           {nav.map((entry) => {
             const active = isEntryActive(entry, pathname) || openGroup === entry.label;
             const Icon = entry.icon;

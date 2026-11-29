@@ -7,15 +7,15 @@ import { themeInitScript } from "@/components/layout/ThemeToggle";
 import { Providers } from "@/components/auth/Providers";
 
 export const metadata: Metadata = {
-  title: { default: "EngQuiz — Học ngữ pháp & luyện nghe tiếng Anh", template: "%s · EngQuiz" },
+  title: { default: "EngQuiz — Học tiếng Anh mỗi ngày", template: "%s · EngQuiz" },
   description:
-    "Học ngữ pháp tiếng Anh từ A1 đến C1: lý thuyết dễ hiểu, quiz ngữ pháp và luyện nghe chép chính tả (dictation).",
+    "Khoá tiếng Anh A1 trong 20 ngày, trò chơi từ vựng và ngữ pháp, kiểm tra trình độ, ôn thẻ và trò chuyện cùng AI.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0f1f" },
   ],
 };
 

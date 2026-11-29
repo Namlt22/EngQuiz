@@ -1,5 +1,6 @@
 "use client";
 
+import { theoryHref } from "@/lib/en-theory";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
@@ -50,7 +51,7 @@ export function GrammarGame({ slug, title, titleEn, level, questions }: Props) {
           <LevelBadge level={level} /> <span lang="en">{titleEn}</span>
         </p>
         <h1 className="mt-2 text-2xl font-extrabold md:text-3xl">{title}</h1>
-        <Link href={`/grammar/${slug}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link href={theoryHref(slug)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
           <BookOpen className="size-4" /> Lý thuyết
         </Link>
       </header>

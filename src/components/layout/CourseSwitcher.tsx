@@ -40,14 +40,14 @@ export function CourseSwitcher() {
     <div ref={ref} className="relative">
       <button
         type="button"
-        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-1.5 text-sm sm:px-2 font-semibold transition hover:bg-surface-2"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-2 text-sm font-semibold shadow-sm transition hover:bg-surface-2"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Đang học ${current.name}. Đổi ngôn ngữ`}
         onClick={() => setOpen((o) => !o)}
       >
         <CourseMark course={course} className="size-6" />
-        <span className="hidden xl:inline">{current.name}</span>
+        <span className="hidden whitespace-nowrap 2xl:inline">{current.name}</span>
         <ChevronDown className={`hidden size-4 text-muted transition sm:block ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (

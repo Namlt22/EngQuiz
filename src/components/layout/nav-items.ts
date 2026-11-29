@@ -1,9 +1,9 @@
-import { AudioLines, BookOpen, BookOpenText, Bot, Dumbbell, Gamepad2, GraduationCap, Headphones, House, Layers, MessageSquareText, MessagesSquare, Mic, NotebookPen, PenLine, Repeat, Route, Target, type LucideIcon } from "lucide-react";
+import { AudioLines, BookOpen, BookOpenText, Bot, Dumbbell, Gamepad2, GraduationCap, Headphones, House, LayoutGrid, Layers, MessageSquareText, MessagesSquare, NotebookPen, PenLine, Repeat, Route, Target, type LucideIcon } from "lucide-react";
 import type { CourseCode } from "@/lib/course";
 
 /**
  * Điều hướng chính, dùng chung cho header (máy tính) và thanh tab dưới (điện thoại) — docs/REDESIGN.md mục 2.
- * Cả hai khoá cùng khung: Hôm nay · Lộ trình · Học ▾ · Luyện ▾ · Sổ tay.
+ * Tiếng Anh: Hôm nay · Khoá A1 · Trò chơi · Ôn thẻ · Thêm ▾. Tiếng Trung: Hôm nay · Lộ trình · Học ▾ · Luyện ▾ · Sổ tay.
  */
 export interface NavLink {
   href: string;
@@ -19,38 +19,22 @@ export interface NavGroup {
 
 export type NavEntry = ({ kind: "link" } & NavLink) | ({ kind: "group" } & NavGroup);
 
+/** Khoá tiếng Anh (2026-11-29): chỉ còn các tính năng mới — Khoá A1 20 ngày, Trò chơi, Kiểm tra trình độ — cùng Ôn thẻ, Sổ tay, Trò chuyện AI. */
 export const NAV_EN: NavEntry[] = [
   { kind: "link", href: "/", label: "Hôm nay", icon: House },
-  { kind: "link", href: "/roadmap", label: "Lộ trình", icon: Route },
+  { kind: "link", href: "/a1-course", label: "Khoá A1", icon: GraduationCap },
+  { kind: "link", href: "/games", label: "Trò chơi", icon: Gamepad2 },
+  { kind: "link", href: "/review", label: "Ôn thẻ", icon: Repeat },
   {
     kind: "group",
-    label: "Học",
-    icon: BookOpen,
+    label: "Thêm",
+    icon: LayoutGrid,
     items: [
-      { href: "/grammar", label: "Ngữ pháp", icon: BookOpen },
-      { href: "/vocab", label: "Từ vựng", icon: Layers },
-      { href: "/ipa", label: "Phát âm", icon: AudioLines },
-      { href: "/reading", label: "Đọc hiểu", icon: BookOpenText },
-      { href: "/dialogues", label: "Hội thoại", icon: MessagesSquare },
-      { href: "/a1-course", label: "Khoá A1 20 ngày", icon: GraduationCap },
-    ],
-  },
-  {
-    kind: "group",
-    label: "Luyện",
-    icon: Dumbbell,
-    items: [
-      { href: "/review", label: "Ôn thẻ hôm nay", icon: Repeat },
-      { href: "/quiz", label: "Quiz", icon: PenLine },
-      { href: "/games", label: "Trò chơi", icon: Gamepad2 },
       { href: "/level-test", label: "Kiểm tra trình độ", icon: Target },
-      { href: "/sentences", label: "Đặt câu", icon: MessageSquareText },
-      { href: "/dictation", label: "Nghe chép", icon: Headphones },
-      { href: "/speaking", label: "Luyện nói", icon: Mic },
+      { href: "/notebook", label: "Sổ tay", icon: NotebookPen },
       { href: "/chat", label: "Trò chuyện AI", icon: Bot },
     ],
   },
-  { kind: "link", href: "/notebook", label: "Sổ tay", icon: NotebookPen },
 ];
 
 export const NAV_ZH: NavEntry[] = [
@@ -88,17 +72,14 @@ export const NAV_ZH: NavEntry[] = [
  * Màn hình đang làm bài: thanh tab dưới ẩn để không che nút (docs/REDESIGN.md mục 2.2).
  */
 export const SESSION_ROUTES: readonly RegExp[] = [
-  /^\/quiz\/.+/,
-  /^\/dictation\/.+/,
   /^\/zh\/dictation\/.+/,
   /^\/zh\/mock\/.+/,
   /^\/review\/?$/,
   /^\/zh\/review\/?$/,
-  /^\/sentences\/.+/,
   /^\/zh\/sentences\/.+/,
   // Khoá tiếng Anh: ngày học khoá A1, game theo chủ đề, bài kiểm tra trình độ.
   /^\/a1-course\/.+/,
-  /^\/games\/(vocab|grammar)\/.+/,
+  /^\/games\/(vocab|grammar)\/[^/]+\/?$/,
   /^\/level-test\/?$/,
 ];
 

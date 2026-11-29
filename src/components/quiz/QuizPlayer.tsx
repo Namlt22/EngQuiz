@@ -1,5 +1,6 @@
 "use client";
 
+import { theoryHref } from "@/lib/en-theory";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, XCircle } from "lucide-react";
@@ -108,7 +109,7 @@ export function QuizPlayer({ set, onSaved }: { set: AnyQuizSet; onSaved?: (perce
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-7rem)] max-w-2xl flex-col">
       {/* Thanh trên cùng */}
-      <SessionHeader exitHref="/quiz" value={progress} current={index + 1} total={items.length} />
+      <SessionHeader exitHref="/games?tab=grammar" value={progress} current={index + 1} total={items.length} />
 
       {/* Câu hỏi */}
       <div className="flex-1 py-8" key={`${round}-${index}`}>
@@ -140,7 +141,7 @@ export function QuizPlayer({ set, onSaved }: { set: AnyQuizSet; onSaved?: (perce
             )}
             <p className="text-sm leading-relaxed text-fg/80">{q.explanation}</p>
             {!isCorrect && (
-              <Link href={`/grammar/${item.topicSlug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+              <Link href={theoryHref(item.topicSlug)} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
                 <BookOpen className="size-4" /> Xem lại lý thuyết
               </Link>
             )}
@@ -230,9 +231,9 @@ function QuizResult({
         percent={percent}
         detail={`${correct}/${total}${isRetryRound ? " · vòng làm lại" : ""}`}
         onRetry={() => onRestart(wrong.length > 0)}
-        reviewLink={topicSlug ? { label: "Xem lại lý thuyết", href: `/grammar/${topicSlug}` } : undefined}
-        next={dictation ? { label: "Nghe chép", href: `/dictation/${dictation.id}` } : followingTopic ? { label: followingTopic.title, href: `/grammar/${followingTopic.slug}` } : undefined}
-        secondary={dictation && followingTopic ? { label: followingTopic.title, href: `/grammar/${followingTopic.slug}` } : undefined}
+        reviewLink={topicSlug ? { label: "Xem lại lý thuyết", href: theoryHref(topicSlug) } : undefined}
+        next={dictation ? { label: "Nghe chép", href: `/dictation/${dictation.id}` } : followingTopic ? { label: followingTopic.title, href: theoryHref(followingTopic.slug) } : undefined}
+        secondary={dictation && followingTopic ? { label: followingTopic.title, href: theoryHref(followingTopic.slug) } : undefined}
       />
 
       {byTopic.length > 1 && (
@@ -244,7 +245,7 @@ function QuizResult({
               return (
                 <li key={slug}>
                   <div className="mb-1 flex justify-between text-sm">
-                    <Link href={`/grammar/${slug}`} className="font-medium hover:underline">
+                    <Link href={theoryHref(slug)} className="font-medium hover:underline">
                       {getTopicMeta(slug)?.title}
                     </Link>
                     <span className="text-muted">

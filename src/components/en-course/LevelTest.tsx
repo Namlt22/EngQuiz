@@ -41,15 +41,17 @@ export function LevelTest() {
   if (stage === "intro") {
     return (
       <section className="card mx-auto flex max-w-md flex-col items-center gap-4 p-8 text-center">
-        <Target className="size-12 text-primary" />
-        <h1 className="text-2xl font-extrabold">Kiểm tra trình độ</h1>
+        <span className="icon-tile size-20 animate-float rounded-3xl bg-accent-soft text-accent">
+          <Target className="size-10" />
+        </span>
+        <h1 className="text-3xl font-extrabold">Kiểm tra trình độ</h1>
         <p className="text-sm text-muted">A1 → C1 · 20 câu</p>
         {extra.placement && (
           <p className="chip bg-surface-2 text-muted">
             {extra.placement.estimate ?? "Mới bắt đầu"} → {extra.placement.start}
           </p>
         )}
-        <button type="button" className="btn-primary" onClick={() => setStage("test")}>
+        <button type="button" className="btn-primary w-full text-base" onClick={() => setStage("test")}>
           Bắt đầu <ArrowRight className="size-4" />
         </button>
       </section>
@@ -82,8 +84,8 @@ export function LevelTest() {
               Khoá A1 20 ngày <ArrowRight className="size-4" />
             </Link>
           ) : (
-            <Link href={`/levels/${result.start.toLowerCase()}`} className="btn-primary">
-              Ngữ pháp {result.start} <ArrowRight className="size-4" />
+            <Link href="/games?tab=grammar" className="btn-primary">
+              Trò chơi ngữ pháp {result.start} <ArrowRight className="size-4" />
             </Link>
           )}
           <button type="button" className="mx-auto inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-fg" onClick={restart}>

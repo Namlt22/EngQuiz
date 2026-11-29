@@ -14,38 +14,42 @@ export function CourseHome() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold md:text-3xl">Khoá A1 20 ngày</h1>
-        <Link href="/level-test" className="btn-ghost text-sm">
-          <Target className="size-4" /> Kiểm tra trình độ
-        </Link>
-      </header>
-
-      <section className="card flex flex-wrap items-center gap-4 p-5">
-        <div className="min-w-48 flex-1">
-          <ProgressBar value={(done / EN_COURSE_DAYS.length) * 100} label="Tiến độ khoá A1" />
-          <p className="mt-2 text-sm font-semibold text-muted">
-            {done}/{EN_COURSE_DAYS.length}
-          </p>
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 p-6 text-white shadow-xl shadow-violet-500/25 md:p-8">
+        <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-60 rounded-full bg-white/10" />
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
+          <div className="min-w-56 flex-1 space-y-4">
+            <h1 className="text-3xl font-extrabold md:text-4xl">Khoá A1 20 ngày</h1>
+            <div className="max-w-sm">
+              <ProgressBar value={(done / EN_COURSE_DAYS.length) * 100} label="Tiến độ khoá A1" className="bg-white/25" barClassName="bg-white" />
+              <p className="mt-2 text-sm font-bold text-white/85">
+                {done}/{EN_COURSE_DAYS.length} ngày
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={`/a1-course/${current.day}`} className="btn bg-white text-violet-700 shadow-lg hover:bg-white/90">
+              Ngày {current.day} · {current.title.vi}
+            </Link>
+            <Link href="/level-test" className="btn bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/25">
+              <Target className="size-4" /> Kiểm tra trình độ
+            </Link>
+          </div>
         </div>
-        <Link href={`/a1-course/${current.day}`} className="btn-primary">
-          Ngày {current.day} · {current.title.vi}
-        </Link>
       </section>
 
       {EN_COURSE_UNITS.map((u) => (
         <section key={u.unit} className="space-y-3">
-          <h2 className="font-bold">{u.title.vi}</h2>
+          <h2 className="text-lg font-extrabold">{u.title.vi}</h2>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {u.days.map((d) => {
               const open = isDayUnlocked(extra, d.day);
               const isDone = isDayDone(extra, d.id);
               const n = partsDone(extra, d.id).length;
-              const cls = `card flex h-full flex-col p-4 transition ${current.id === d.id && !isDone ? "ring-2 ring-primary" : ""} ${open ? "hover:shadow-md" : "opacity-55"}`;
+              const cls = `${open ? "card-link" : "card opacity-55"} flex h-full flex-col p-4 ${current.id === d.id && !isDone ? "ring-2 ring-primary" : ""} ${isDone ? "bg-success-soft/40" : ""}`;
               const inner = (
                 <>
-                  <div className="flex items-center justify-between text-xs font-semibold text-muted">
-                    <span>{d.day}</span>
+                  <div className="flex items-center justify-between text-xs font-bold text-muted">
+                    <span className={`grid size-8 place-items-center rounded-xl text-sm ${isDone ? "bg-success text-white" : current.id === d.id ? "bg-primary text-primary-fg" : "bg-surface-2"}`}>{d.day}</span>
                     {isDone ? <CheckCircle2 className="size-4 text-success" /> : !open && <Lock className="size-4" />}
                   </div>
                   <p className="mt-2 font-bold leading-snug">{d.title.vi}</p>

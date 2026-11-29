@@ -13,7 +13,7 @@ import { useProgress } from "@/lib/progress";
 import { CourseMark } from "@/components/layout/CourseMark";
 
 const PITCH: Record<CourseCode, string[]> = {
-  en: ["Ngữ pháp A1 → C1 theo CEFR", "Phát âm IPA, nghe chép, luyện nói", "Lộ trình cá nhân 8–16 tuần"],
+  en: ["Khoá A1 trong 20 ngày", "Trò chơi từ vựng & ngữ pháp", "Kiểm tra trình độ A1 → C1"],
   zh: ["Theo chuẩn HSK 3.0 (đề cương thi 2025)", "Pinyin, thanh điệu, Hán tự, âm Hán-Việt", "Lộ trình HSK 1 → HSK 4"],
 };
 
@@ -25,10 +25,13 @@ export function CoursePicker() {
   };
 
   return (
-    <section className="space-y-6 py-4">
+    <section className="space-y-8 py-6 md:py-10">
       <header className="text-center">
-        <h1 className="text-3xl font-extrabold md:text-4xl">Bạn muốn học ngôn ngữ nào?</h1>
-        <p className="mt-2 text-muted">Có thể đổi bất cứ lúc nào ở nút cạnh logo. Tiến độ mỗi ngôn ngữ được lưu riêng.</p>
+        <p className="text-5xl" aria-hidden>
+          👋
+        </p>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">Bạn muốn học ngôn ngữ nào?</h1>
+        <p className="mt-3 text-muted">Đổi bất cứ lúc nào ở nút cạnh logo.</p>
       </header>
       <div className="mx-auto grid max-w-3xl gap-4 md:grid-cols-2">
         {COURSE_CODES.map((code) => {
@@ -38,20 +41,22 @@ export function CoursePicker() {
               key={code}
               type="button"
               onClick={() => choose(code)}
-              className="card group flex flex-col items-start gap-3 p-6 text-left transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="card-link group flex flex-col items-start gap-4 p-7 text-left"
             >
               <CourseMark course={code} className="size-14" />
               <span>
                 <span className="block text-xl font-extrabold">{c.name}</span>
                 <span className="block text-sm font-semibold text-primary">{c.standard}</span>
               </span>
-              <ul className="space-y-1 text-sm text-muted">
+              <ul className="space-y-1.5 text-sm text-muted">
                 {PITCH[code].map((line) => (
-                  <li key={line}>• {line}</li>
+                  <li key={line} className="flex items-center gap-2">
+                    <span className="size-1.5 rounded-full bg-primary" /> {line}
+                  </li>
                 ))}
               </ul>
-              <span className="mt-auto inline-flex items-center gap-1 text-sm font-bold text-primary">
-                Học {c.name.toLowerCase()} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+              <span className="btn-primary mt-auto w-full">
+                Học {c.name} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
               </span>
             </button>
           );
