@@ -52,12 +52,12 @@ describe("khoá A1 20 ngày", () => {
 describe("mở khoá ngày học", () => {
   it("ngày 1 luôn mở; ngày sau mở khi ngày trước xong cả 6 phần", () => {
     const s: EnExtraState = { version: 1, games: {}, course: {} };
-    expect(isDayUnlocked(s, 1)).toBe(true);
-    expect(isDayUnlocked(s, 2)).toBe(false);
+    expect(isDayUnlocked(s, "A1", 1)).toBe(true);
+    expect(isDayUnlocked(s, "A1", 2)).toBe(false);
     s.course["A1-1"] = { words: 80, grammar: 60, listening: 100, reading: 100, writing: 100 };
-    expect(isDayUnlocked(s, 2)).toBe(false);
+    expect(isDayUnlocked(s, "A1", 2)).toBe(false);
     s.course["A1-1"].speaking = 100;
-    expect(isDayUnlocked(s, 2)).toBe(true);
+    expect(isDayUnlocked(s, "A1", 2)).toBe(true);
     expect(nextDay(s).day).toBe(2);
   });
 });

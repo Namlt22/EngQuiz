@@ -7,10 +7,10 @@
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { ArrowRight, Bot, CheckCircle2, Flame, Gamepad2, GraduationCap, NotebookPen, Puzzle, Repeat, Star, Target, Trophy } from "lucide-react";
-import { EN_COURSE_DAYS } from "@/content/en-course";
+import { EN_COURSES, courseHref } from "@/content/en-course";
 import { EN_VOCAB_TOPICS } from "@/content/vocab-en";
 import { dayNumber } from "@/core/srs";
-import { isDayDone, nextDay, partsDone } from "@/lib/en-course";
+import { currentCourse, daysDone as countDaysDone, isCourseDone, nextDay, partsDone } from "@/lib/en-course";
 import { EN_COURSE_PARTS, useEnExtra } from "@/lib/en-extra-store";
 import { useProgress } from "@/lib/progress";
 import { buildReviewQueue } from "@/lib/review-queue";
@@ -66,9 +66,12 @@ export function EnHome() {
     );
   }
 
-  const daysDone = EN_COURSE_DAYS.filter((d) => isDayDone(extra, d.id)).length;
-  const finished = daysDone === EN_COURSE_DAYS.length;
-  const today = nextDay(extra);
+  const course = currentCourse(extra);
+  const total = course.days.length;
+  const daysDone = countDaysDone(extra, course.level);
+  // Xong mọi khoá (khoá hiện tại là khoá cuối và đã xong).
+  const finished = isCourseDone(extra, course.level) && course.level === EN_COURSES[EN_COURSES.length - 1].level;
+  const today = nextDay(extra, course.level);
   const todayParts = partsDone(extra, today.id).length;
   const due = buildReviewQueue(p.srs, p.notebook ?? [], dayNumber()).length;
   const placement = extra.placement;
@@ -92,7 +95,7 @@ export function EnHome() {
           </p>
           {finished ? (
             <>
-              <h1 className="text-3xl font-extrabold md:text-4xl">Bạn đã hoàn thành khoá A1! 🎉</h1>
+              <h1 className="text-3xl font-extrabold md:text-4xl">Bạn đã hoàn thành mọi khoá học! 🎉</h1>
               <div className="flex flex-wrap gap-3">
                 <Link href="/level-test" className="btn bg-white text-violet-700 shadow-lg hover:bg-white/90">
                   <Target className="size-4" /> Kiểm tra trình độ
@@ -105,7 +108,7 @@ export function EnHome() {
           ) : (
             <>
               <div>
-                <p className="text-sm font-bold uppercase tracking-wider text-white/75">Khoá A1 · Ngày {today.day}/20</p>
+                <p className="text-sm font-bold uppercase tracking-wider text-white/75">Khoá {course.level} · Ngày {today.day}/{total}</p>
                 <h1 className="mt-1 text-3xl font-extrabold md:text-4xl">{today.title.vi}</h1>
                 <p lang="en" className="mt-1 font-semibold text-white/80">
                   {today.title.en}
@@ -116,7 +119,7 @@ export function EnHome() {
                   <span key={k} className={`h-2 flex-1 rounded-full ${i < todayParts ? "bg-white" : "bg-white/30"}`} />
                 ))}
               </div>
-              <Link href={`/a1-course/${today.day}`} className="btn bg-white px-6 text-base text-violet-700 shadow-lg hover:bg-white/90">
+              <Link href={courseHref(course.level, today.day)} className="btn bg-white px-6 text-base text-violet-700 shadow-lg hover:bg-white/90">
                 {todayParts ? "Học tiếp" : "Bắt đầu học"} <ArrowRight className="size-5" />
               </Link>
             </>
@@ -128,7 +131,7 @@ export function EnHome() {
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Tiến độ">
         <Stat icon={Flame} value={p.streak} label="Ngày liên tiếp" tone="bg-accent-soft text-accent" />
         <Stat icon={Star} value={p.xp} label="Điểm XP" tone="bg-primary-soft text-primary" />
-        <Stat icon={GraduationCap} value={`${daysDone}/20`} label="Ngày khoá A1" tone="bg-success-soft text-success" />
+        <Stat icon={GraduationCap} value={`${daysDone}/${total}`} label={`Ngày khoá ${course.level}`} tone="bg-success-soft text-success" />
         <Stat icon={Repeat} value={due} label="Thẻ cần ôn" tone="bg-warning-soft text-warning" />
       </section>
 
@@ -195,8 +198,8 @@ export function EnHome() {
                   </div>
                 </div>
                 <div>
-                  <ProgressBar value={(daysDone / EN_COURSE_DAYS.length) * 100} label="Tiến độ khoá A1" />
-                  <p className="mt-1.5 text-xs font-semibold text-muted">Khoá A1 · {daysDone}/20 ngày</p>
+                  <ProgressBar value={(daysDone / total) * 100} label={`Tiến độ khoá ${course.level}`} />
+                  <p className="mt-1.5 text-xs font-semibold text-muted">Khoá {course.level} · {daysDone}/{total} ngày</p>
                 </div>
                 <Link href="/level-test" className="btn-ghost w-full">
                   <Target className="size-4" /> Làm lại bài kiểm tra

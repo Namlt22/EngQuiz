@@ -3,7 +3,7 @@ import type { CourseCode } from "@/lib/course";
 
 /**
  * Điều hướng chính, dùng chung cho header (máy tính) và thanh tab dưới (điện thoại) — docs/REDESIGN.md mục 2.
- * Tiếng Anh: Hôm nay · Khoá A1 · Trò chơi · Ôn thẻ · Thêm ▾. Tiếng Trung: Hôm nay · Lộ trình · Học ▾ · Luyện ▾ · Sổ tay.
+ * Tiếng Anh: Hôm nay · Khoá học · Trò chơi · Ôn thẻ · Thêm ▾. Tiếng Trung: Hôm nay · Lộ trình · Học ▾ · Luyện ▾ · Sổ tay.
  */
 export interface NavLink {
   href: string;
@@ -19,10 +19,10 @@ export interface NavGroup {
 
 export type NavEntry = ({ kind: "link" } & NavLink) | ({ kind: "group" } & NavGroup);
 
-/** Khoá tiếng Anh (2026-11-29): chỉ còn các tính năng mới — Khoá A1 20 ngày, Trò chơi, Kiểm tra trình độ — cùng Ôn thẻ, Sổ tay, Trò chuyện AI. */
+/** Khoá tiếng Anh (2026-11-29): chỉ còn các tính năng mới — các khoá 20 ngày A1/A2/B1, Trò chơi, Kiểm tra trình độ — cùng Ôn thẻ, Sổ tay, Trò chuyện AI. */
 export const NAV_EN: NavEntry[] = [
   { kind: "link", href: "/", label: "Hôm nay", icon: House },
-  { kind: "link", href: "/a1-course", label: "Khoá A1", icon: GraduationCap },
+  { kind: "link", href: "/course", label: "Khoá học", icon: GraduationCap },
   { kind: "link", href: "/games", label: "Trò chơi", icon: Gamepad2 },
   { kind: "link", href: "/review", label: "Ôn thẻ", icon: Repeat },
   {
@@ -77,8 +77,8 @@ export const SESSION_ROUTES: readonly RegExp[] = [
   /^\/review\/?$/,
   /^\/zh\/review\/?$/,
   /^\/zh\/sentences\/.+/,
-  // Khoá tiếng Anh: ngày học khoá A1, game theo chủ đề, bài kiểm tra trình độ.
-  /^\/a1-course\/.+/,
+  // Khoá tiếng Anh: một ngày học của khoá 20 ngày, game theo chủ đề, bài kiểm tra trình độ.
+  /^\/course\/[a-z]\d\/\d+\/?$/,
   /^\/games\/(vocab|grammar)\/[^/]+\/?$/,
   /^\/level-test\/?$/,
 ];

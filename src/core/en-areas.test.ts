@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { buildClassifier } from "../../scripts/check-areas.mjs";
 
 const ROOT = path.resolve(__dirname, "../..");
-const EN_ONLY = [/^src\/(components|core|lib)\/en-/, /^src\/content\/en-course\//, /^src\/content\/en-level-test\.ts$/, /^src\/app\/(games|level-test|a1-course)\//];
+const EN_ONLY = [/^src\/(components|core|lib)\/en-/, /^src\/content\/en-course\//, /^src\/content\/en-level-test\.ts$/, /^src\/app\/(games|level-test|a1-course|course)\//];
 /**
  * Hai module tiếng Anh được bộ đồng bộ tài khoản (dùng chung) dùng tới — đã được người dùng đồng ý (2026-11-26):
  * bộ lưu tiến độ các tính năng thêm và hàm gộp của nó. Script tự xếp chúng vào "dùng chung"; vẫn không được import zh.

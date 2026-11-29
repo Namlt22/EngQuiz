@@ -4,7 +4,7 @@ Dự án có ba khu vực, phải tách biệt khi sửa:
 
 | Khu vực | Gồm | Quy tắc |
 |---|---|---|
-| **Tiếng Anh** (`en`) | Trang gốc của khoá tiếng Anh (`/`, `/a1-course`, `/games`, `/level-test`, `/review`, `/notebook`, `/chat`), code chỉ khoá tiếng Anh dùng (`components/quiz`, `components/theory`, `core/grading`, `lib/quiz-sets`, mọi file `*/en-*`…), dữ liệu tiếng Anh trong `src/content` (`topics`, `vocab-en`, `dictations*`, `en-course`…) | Thay đổi cho tiếng Anh chỉ được nằm ở đây. |
+| **Tiếng Anh** (`en`) | Trang gốc của khoá tiếng Anh (`/`, `/course` (khoá 20 ngày A1 · A2 · B1), `/games`, `/level-test`, `/review`, `/notebook`, `/chat`), code chỉ khoá tiếng Anh dùng (`components/quiz`, `components/theory`, `core/grading`, `lib/quiz-sets`, mọi file `*/en-*`…), dữ liệu tiếng Anh trong `src/content` (`topics`, `vocab-en`, `dictations*`, `en-course`…) | Thay đổi cho tiếng Anh chỉ được nằm ở đây. |
 | **Tiếng Trung** (`zh`) | `src/app/zh`, `src/components/zh`, `src/content/zh`, `src/core/{zh-*,pinyin*,hanzi*}`, `src/lib/zh-*` | Không sửa khi làm việc cho tiếng Anh. |
 | **Dùng chung** (`shared`) | Nền tảng cả web: đăng nhập, tài khoản, admin, gói AI / thanh toán, pháp lý, `api/**`, `server/**`, Prisma, layout / header / footer / menu (`components/layout`), cấu hình. Và **lõi học tập** mà cả hai khoá cùng dùng: `lib/progress`, `lib/speech`, `lib/speech-recognition`, `core/srs`, `components/{vocab/CardSession, roadmap, sentences, speaking, notebook, lesson, learn/TodayHub, chat, ui}`… | Không sửa khi làm việc cho một khoá. Chỉ được **dùng** (import). Cần sửa thì hỏi trước vì ảnh hưởng cả hai khoá. |
 
@@ -64,3 +64,13 @@ Người dùng quyết định:
   `app/layout.tsx` (mô tả trang, màu thanh trình duyệt); `components/layout/{Header, BottomNav, SiteFooter, CourseSwitcher,
   nav-items}`; nút Đăng nhập trong `components/auth/UserMenu`. `NAV_EN` mới: Hôm nay · Khoá A1 · Trò chơi · Ôn thẻ · Thêm ▾.
   `NAV_ZH` giữ nguyên mục. Trang `/zh` đổi diện mạo theo bảng màu mới.
+
+## Khoá 20 ngày A1 · A2 · B1 (2026-11-29)
+
+- Nội dung: `src/content/en-course/{a1,a2,b1}-unit{1..4}.ts`, danh sách khoá `EN_COURSES` trong `index.ts`; logic mở khoá
+  và khoá nên học trong `lib/en-course.ts`; test `content/en-course/en-courses.test.ts`.
+- Trang: `/course` (chọn khoá), `/course/<cấp>`, `/course/<cấp>/<ngày>`. Đường dẫn cũ `/a1-course[/ngày]` chuyển sang
+  `/course/a1[/ngày]`. Tiến độ vẫn lưu theo id ngày (`A1-3`, `A2-3`, `B1-3`) trong `progress.enExtra`, không đổi dữ liệu cũ.
+- Từ vựng B1 bổ sung: `content/vocab-en/b1-more.ts` (Giáo dục, Các mối quan hệ, Văn hoá & lễ hội).
+- **Sửa dùng chung đã được duyệt:** trong `components/layout/nav-items.ts`, mục "Khoá A1" của `NAV_EN` thành "Khoá học"
+  (`/course`) và `SESSION_ROUTES` nhận `/course/<cấp>/<ngày>`. `NAV_ZH` giữ nguyên.

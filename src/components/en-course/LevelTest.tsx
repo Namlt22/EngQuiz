@@ -5,12 +5,11 @@ import { useState } from "react";
 import { ArrowRight, RotateCcw, Target } from "lucide-react";
 import { LEVEL_TEST } from "@/content/en-level-test";
 import { getLevel } from "@/content/levels";
+import { courseHref, isCourseLevel } from "@/content/en-course";
 import { placement, shouldStop, TEST_LEVELS, type LevelAnswer, type Placement } from "@/core/en-level-test";
 import { enExtraActions, useEnExtra } from "@/lib/en-extra-store";
 import { SessionHeader } from "@/components/ui/SessionHeader";
 
-/** Khoá A1 20 ngày chỉ có cho A1; cấp khác dẫn về chủ điểm ngữ pháp của cấp đó. */
-const hasA1Course = (level: string) => level === "A1";
 
 export function LevelTest() {
   const extra = useEnExtra();
@@ -79,9 +78,9 @@ export function LevelTest() {
           })}
         </ul>
         <div className="flex flex-col gap-2 px-4 pb-5">
-          {hasA1Course(result.start) ? (
-            <Link href="/a1-course" className="btn-primary">
-              Khoá A1 20 ngày <ArrowRight className="size-4" />
+          {isCourseLevel(result.start) ? (
+            <Link href={courseHref(result.start)} className="btn-primary">
+              Khoá {result.start} 20 ngày <ArrowRight className="size-4" />
             </Link>
           ) : (
             <Link href="/games?tab=grammar" className="btn-primary">

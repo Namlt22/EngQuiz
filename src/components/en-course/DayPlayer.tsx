@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpenText, CheckCircle2, ChevronLeft, Headphones, Languages, ListChecks, Lock, Mic, PartyPopper, PencilLine, Puzzle } from "lucide-react";
-import type { CourseDay } from "@/content/en-course";
+import { courseHref, type CourseDay, type CourseLevel } from "@/content/en-course";
 import type { GameWord } from "@/core/en-vocab-games";
 import { isDayDone, isDayUnlocked, type DayGrammar } from "@/lib/en-course";
 import { EN_COURSE_PARTS, enExtraActions, getEnExtra, useEnExtra, type EnCoursePart } from "@/lib/en-extra-store";
@@ -22,6 +22,7 @@ const ICONS: Record<Tab, React.ElementType> = {
 };
 
 interface Props {
+  level: CourseLevel;
   day: CourseDay;
   unitTitle: string;
   totalDays: number;
@@ -29,11 +30,11 @@ interface Props {
   grammar: DayGrammar;
 }
 
-export function DayPlayer({ day, unitTitle, totalDays, words, grammar }: Props) {
+export function DayPlayer({ level, day, unitTitle, totalDays, words, grammar }: Props) {
   const extra = useEnExtra();
   const [tab, setTab] = useState<Tab>("words");
   const scores = extra.course[day.id] ?? {};
-  const unlocked = isDayUnlocked(extra, day.day);
+  const unlocked = isDayUnlocked(extra, level, day.day);
   const complete = isDayDone(extra, day.id);
 
   // Mở lại ngày đang học: nhảy tới phần đầu tiên chưa làm. Đọc thẳng từ kho vì lần render hydrate đầu là rỗng.
@@ -53,8 +54,8 @@ export function DayPlayer({ day, unitTitle, totalDays, words, grammar }: Props) 
 
   const header = (
     <header className="space-y-2">
-      <Link href="/a1-course" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-fg">
-        <ChevronLeft className="size-4" /> Khoá A1
+      <Link href={courseHref(level)} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-fg">
+        <ChevronLeft className="size-4" /> Khoá {level}
       </Link>
       <p className="text-sm font-semibold text-primary">
         {unitTitle} · {day.day}/{totalDays}
@@ -69,9 +70,15 @@ export function DayPlayer({ day, unitTitle, totalDays, words, grammar }: Props) 
         {header}
         <section className="card flex flex-col items-center gap-3 p-10 text-center">
           <Lock className="size-10 text-muted" />
-          <Link href={`/a1-course/${day.day - 1}`} className="btn-primary">
-            Ngày {day.day - 1} <ArrowRight className="size-4" />
-          </Link>
+          {day.day > 1 ? (
+            <Link href={courseHref(level, day.day - 1)} className="btn-primary">
+              Ngày {day.day - 1} <ArrowRight className="size-4" />
+            </Link>
+          ) : (
+            <Link href="/course" className="btn-primary">
+              Khoá học <ArrowRight className="size-4" />
+            </Link>
+          )}
         </section>
       </div>
     );
@@ -91,7 +98,7 @@ export function DayPlayer({ day, unitTitle, totalDays, words, grammar }: Props) 
                   type="button"
                   onClick={() => go(k)}
                   aria-current={tab === k ? "step" : undefined}
-                  className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-sm font-semibold transition ${
+                  className={`flex items-center gap-2 rounded-2xl border-2 px-3.5 py-2 text-sm font-semibold transition ${
                     tab === k ? "border-primary bg-primary text-primary-fg" : isDone ? "border-success/40 bg-success/10 text-success" : "border-line bg-surface text-muted hover:text-fg"
                   }`}
                 >
@@ -123,9 +130,13 @@ export function DayPlayer({ day, unitTitle, totalDays, words, grammar }: Props) 
             )}
             <CheckPart scores={scores} onGo={go} />
             {complete ? (
-              day.day < totalDays && (
-                <Link href={`/a1-course/${day.day + 1}`} className="btn-primary">
+              day.day < totalDays ? (
+                <Link href={courseHref(level, day.day + 1)} className="btn-primary">
                   Ngày {day.day + 1} <ArrowRight className="size-4" />
+                </Link>
+              ) : (
+                <Link href="/course" className="btn-primary">
+                  Khoá học <ArrowRight className="size-4" />
                 </Link>
               )
             ) : (
